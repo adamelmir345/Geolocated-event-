@@ -1,0 +1,191 @@
+/* SignUpForm.css - Version Modale Ocean Tech avec Cloud */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content.sign-up-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.95));
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  width: 500px;
+  max-width: 95%;
+  max-height: 90vh;
+  border-radius: 24px;
+  overflow-y: auto;
+  box-shadow: 
+    0 25px 50px -12px var(--shadow-xl, rgba(2, 132, 199, 0.3)),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  position: relative;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.8));
+  padding: 40px;
+  animation: modalScaleIn 0.3s ease-out;
+}
+
+@keyframes modalScaleIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.sign-up-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.signup-cloud-face-container {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cloud-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(186, 230, 253, 0.3));
+}
+
+.eye-container-cartoon {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.eye-pupil-cartoon {
+  position: absolute;
+  background: black;
+  will-change: transform;
+}
+
+.sign-up-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s;
+  color: var(--text-secondary, #64748b);
+}
+
+.modal-close-btn:hover {
+  background: var(--background, #ffffff);
+  color: var(--primary, #0284C7);
+  transform: rotate(90deg);
+}
+
+/* --- Formulaire --- */
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--input-bg, #F8FAFC);
+  padding: 12px 18px;
+  font-size: 1rem;
+  color: var(--text-primary, #0f172a);
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.02);
+}
+
+.form-input:focus {
+  background: var(--background, #ffffff);
+  border-color: var(--primary, #0284C7);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--text-light, #cbd5e1);
+}
+
+.form-submit-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, var(--primary, #0284C7), var(--secondary, #38BDF8));
+  color: var(--text-white, #ffffff);
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 20px var(--shadow-xl, rgba(2, 132, 199, 0.3));
+  transition: all 0.3s;
+}
+
+.form-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px var(--shadow-2xl, rgba(2, 132, 199, 0.5));
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .modal-content.sign-up-modal {
+    width: 95%;
+    padding: 30px 20px;
+  }
+  
+  .signup-cloud-face-container {
+    width: 240px;
+    height: 140px;
+  }
+}
+

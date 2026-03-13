@@ -1,0 +1,44 @@
+.dashboard-layout {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.dashboard-layout-content {
+  padding-top: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-main {
+  width: 100%;
+  min-height: calc(100vh - 100px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Globe - même style que la page d'accueil */
+.map-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 10%;
+  padding-top: 120px;
+  overflow: hidden;
+}
+
+.map-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 0%, var(--background-light, #F0F9FF) 90%);
+  z-index: -1;
+}

@@ -1,0 +1,216 @@
+/* Footer.css - Version Finale "Ocean Tech" */
+/* Utilise les variables CSS globales définies dans index.css */
+  
+  /* --- CONTENEUR GLOBAL --- */
+  .footer-container {
+    position: relative;
+    margin-top: 150px;
+    padding-top: 200px;
+    padding-bottom: 50px;
+    background: linear-gradient(to bottom, var(--dark-ocean, #0f172a), var(--dark-ocean-deep, #020617));
+    color: var(--text-muted, #94a3b8);
+    font-family: 'Segoe UI', sans-serif;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  /* --- LA CARTE FLOTTANTE (CTA) --- */
+  .footer-cta-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%); /* C'est ce qui centre la carte SUR la ligne de séparation */
+    
+    width: 85%;
+    max-width: 1100px;
+    
+    /* Style Verre Sombre */
+    background: rgba(30, 41, 59, 0.85); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Grosse ombre */
+    
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    overflow: hidden;
+  }
+  
+  /* --- 1. L'IMAGE DANS LA CARTE --- */
+  .cta-image-container {
+    flex: 1; /* Prend une partie de l'espace */
+    height: 280px;
+    border-radius: 16px;
+    overflow: hidden;
+    /* Petite rotation stylée */
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 4px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .cta-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  /* Effet au survol de la carte */
+  .footer-cta-card:hover .cta-image-container {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .footer-cta-card:hover .cta-image {
+    transform: scale(1.1);
+  }
+  
+  /* --- 2. LE TEXTE DANS LA CARTE --- */
+  .cta-content {
+    flex: 1.2;
+  }
+  
+  .cta-title {
+    color: var(--text-white, #ffffff);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+  
+  .cta-text {
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: var(--text-light, #cbd5e1);
+  }
+  
+  .cta-btn {
+    background: linear-gradient(135deg, var(--primary, #0284C7), var(--secondary, #38BDF8));
+    color: var(--text-white, #ffffff);
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px var(--shadow-xl, rgba(2, 132, 199, 0.3));
+  }
+  
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px var(--shadow-2xl, rgba(2, 132, 199, 0.5));
+  }
+  
+  /* --- GRILLE DU FOOTER --- */
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  
+  /* Section Marque */
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-white, #ffffff);
+    margin-bottom: 15px;
+  }
+  
+  .brand-desc {
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 300px;
+  }
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--text-light, #cbd5e1);
+  }
+  
+  /* Section Liens */
+  .footer-col h3 {
+    color: var(--text-white, #ffffff);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+  }
+  
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .footer-links li {
+    margin-bottom: 12px;
+  }
+  
+  .footer-links a {
+    color: var(--text-muted, #94a3b8);
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  
+  .footer-links a:hover {
+    color: var(--secondary, #38BDF8);
+    transform: translateX(5px);
+  }
+  
+  /* Section Copyright */
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+  }
+  
+  /* --- RESPONSIVE MOBILE --- */
+  @media (max-width: 900px) {
+    .footer-cta-card {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      width: 90%;
+      margin: -250px auto 50px; /* On remonte manuellement pour simuler le chevauchement */
+      
+      flex-direction: column-reverse; /* Image en bas ou en haut selon préférence */
+      text-align: center;
+      padding: 30px;
+    }
+  
+    .cta-image-container {
+      width: 100%;
+      height: 200px;
+      transform: rotate(0deg);
+    }
+  
+    .footer-content {
+      grid-template-columns: 1fr; /* Une seule colonne */
+      text-align: center;
+      gap: 30px;
+    }
+    
+    .brand-logo, .contact-item {
+      justify-content: center;
+    }
+    
+    .brand-desc {
+      margin: 0 auto 25px;
+    }
+  }

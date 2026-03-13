@@ -1,0 +1,46 @@
+.event-map-container {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.map-info-window {
+  padding: 0.5rem;
+  max-width: 250px;
+}
+
+.map-info-window h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.map-info-category {
+  display: inline-block;
+  background: linear-gradient(135deg, #0284C7, #38BDF8);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.map-info-description {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+.map-info-date {
+  font-size: 0.875rem;
+  color: #0284C7;
+  font-weight: 600;
+  margin: 0.5rem 0 0 0;
+}
